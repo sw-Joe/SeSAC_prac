@@ -1,0 +1,44 @@
+erDiagram
+    member ||--o{ checkout: "대여한다"
+    copy ||--o{ checkout: "대여된다"
+    book ||--o{ copy: "실물로 소장된다"
+    author ||--|{ book_authors: "저자 연결"
+    book ||--|{ book_authors: "저서 연결"
+
+    member {
+        serial       member_id  PK 
+        varchar(50)  name           "NOT NULL"
+        varchar(100) email          "NOT NULL"
+        date         joined_on      "NOT NULL, 기본값 오늘"
+    }
+
+    book {
+        char(13)     ISBN        PK   "13자리 숫자만 허용(CHECK)"
+        varchar(200) title            "NOT NULL"
+        integer      published        "1450 이상 2100 이하 (CHECK)"
+    }
+
+    author {
+        serial      author_id PK
+        varchar(20) name          "NOT NULL"
+    }
+
+    book_authors {
+        char(13)  ISBN      PK, FK  "book 참조"
+        integer   author_id PK, FK  "author 참조"
+    }
+
+    copy {
+        serial      copy_id  PK
+        char(13)    ISBN     FK  "NOT NULL, book 참조"
+        varchar(10) shelf        "NOT NULL, 서가번호"
+    }
+
+    checkout {
+        serial   checkout_id  PK
+        integer  member_id    FK  "NOT NULL, member 참조"
+        integer  copy_id      FK  "NOT NULL, copy 참조"
+        date     checkout_on      "NOT NULL"
+        date     due_on           "NOT NULL"
+        date     returned_on      "NULL 허용(반납 전), checkout_on 이상 (CHECK)"
+    }

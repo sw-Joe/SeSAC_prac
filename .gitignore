@@ -9,5 +9,9 @@ wheels/
 # Virtual environments
 .venv
 
+# DBeaver
+.dbeaver/
+.project
+
 # datasets
 datasets/

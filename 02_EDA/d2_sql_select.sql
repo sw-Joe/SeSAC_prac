@@ -1,6 +1,6 @@
 -- 0. 환경 점검
 --|-------------
-select current_user, current_database();  -- 접속 계정, DB 확인
+select current_user, current_database(), current_schemas(false);  -- 접속 계정, DB 확인
 
 select table_schema, table_name
 from information_schema.tables

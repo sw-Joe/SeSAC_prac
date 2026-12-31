@@ -40,7 +40,7 @@ where s.event_id is null;
 
 -- 정답
 -- 주의: e_open.step_name과 e_open.status 조건을 WHERE 절로 내리면 결과가 0건이 됩니다.
-explain (analyze, buffers) -- Hash Join, Hasj Right Join
+explain (analyze, buffers) -- Hash Join, Hash Right Join
 SELECT DISTINCT
     c.customer_id,
     c.app_version,
